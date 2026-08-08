@@ -128,5 +128,41 @@ namespace Lawyer.Web.Controllers
                 return StatusCode(500, ApiResponse<string>.Error(ex.Message));
             }
         }
+
+        [HttpGet("pending")]
+        public async Task<IActionResult> GetPending(int pageNumber = 1, int pageSize = 10)
+        {
+            try
+            {
+                var result = await _service.GetPendingAsync(pageNumber, pageSize);
+                return Ok(ApiResponse<object>.Success(new
+                {
+                    items = result.Items,
+                    totalCount = result.TotalCount,
+                    pageNumber = result.PageNumber,
+                    pageSize = result.PageSize,
+                    totalPages = result.TotalPages
+                }, 200));
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ApiResponse<string>.Error(ex.Message));
+            }
+        }
+
+        [HttpPost("{userId:int}/approve")]
+        public async Task<IActionResult> Approve(int userId)
+        {
+            try
+            {
+                var updated = await _service.ApproveAsync(userId);
+                if (updated == null) return NotFound(ApiResponse<string>.Error("User not found", 404));
+                return Ok(ApiResponse<object>.Success(updated, 200));
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ApiResponse<string>.Error(ex.Message));
+            }
+        }
     }
 }

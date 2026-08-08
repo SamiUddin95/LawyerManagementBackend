@@ -15,8 +15,10 @@ namespace Lawyer.Repository.Entities
         public string? Email { get; set; }
         public string? PasswordHash { get; set; }
         public string? Address { get; set; }
+        public string? City { get; set; }
         public string? ProfilePhoto { get; set; }
 
+        public string? UserType { get; set; }
         public bool IsActive { get; set; }
 
         public string? CreatedBy { get; set; }

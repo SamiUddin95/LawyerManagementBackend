@@ -45,6 +45,8 @@ namespace Lawyer.Web.Controllers
 
                 var token = GenerateJwtToken(user);
                 return Ok(ApiResponse<object>.Success(new {
+                    userId = user.Id,
+                    userType = user.UserType,
                     fullName = user.FullName,
                     token = token.Token,
                     expiresUtc = token.Expires,

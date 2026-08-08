@@ -30,5 +30,11 @@ namespace Lawyer.Service.Implementations
 
         public Task<PagedResult<lawyerInfoDTO>> SearchByNameAsync(string name, int pageNumber = 1, int pageSize = 10)
             => _repo.SearchByNameAsync(name, pageNumber, pageSize);
+
+        public Task<PagedResult<userDTO>> GetPendingAsync(int pageNumber = 1, int pageSize = 10)
+            => _repo.GetPendingAsync(pageNumber, pageSize);
+
+        public Task<lawyerInfoDTO?> ApproveAsync(int userId)
+            => _repo.ApproveAsync(userId);
     }
 }

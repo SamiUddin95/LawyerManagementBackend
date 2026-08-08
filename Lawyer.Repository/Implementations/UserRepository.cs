@@ -38,7 +38,9 @@ namespace Lawyer.Repository.Implementations
                     Email = u.Email,
                     Phone = u.Phone,
                     Address = u.Address,
+                    City = u.City,
                     ProfilePhoto = u.ProfilePhoto,
+                    UserType = u.UserType,
                     IsActive = u.IsActive,
                     CreatedBy = u.CreatedBy,
                     CreatedOn = u.CreatedOn,
@@ -73,7 +75,9 @@ namespace Lawyer.Repository.Implementations
                     UpdatedOn = u.UpdatedOn,
                     Password = u.PasswordHash,
                     Address = u.Address,
-                    ProfilePhoto = u.ProfilePhoto
+                    City = u.City,
+                    ProfilePhoto = u.ProfilePhoto,
+                    UserType = u.UserType
                 }).FirstOrDefaultAsync();
         }
 
@@ -95,8 +99,10 @@ namespace Lawyer.Repository.Implementations
                 Phone = dto.Phone,
                 PasswordHash = passwordHash,
                 Address = dto.Address,
+                City = dto.City,
                 ProfilePhoto = dto.ProfilePhoto,
-                IsActive = true,
+                UserType = dto.UserType,
+                IsActive = dto.IsActive,
                 CreatedBy = dto.CreatedBy ?? "system",
                 CreatedOn = DateTime.UtcNow,
                 UpdatedBy = dto.UpdatedBy ?? "system",
@@ -112,13 +118,14 @@ namespace Lawyer.Repository.Implementations
                 Email = entity.Email,
                 Phone = entity.Phone,
                 Address = entity.Address,
+                City = entity.City,
                 ProfilePhoto = entity.ProfilePhoto,
+                UserType = entity.UserType,
                 IsActive = entity.IsActive,
                 CreatedBy = entity.CreatedBy,
                 CreatedOn = entity.CreatedOn,
                 UpdatedBy = entity.UpdatedBy,
                 UpdatedOn = entity.UpdatedOn
-                
             };
         }
 
@@ -141,7 +148,9 @@ namespace Lawyer.Repository.Implementations
             existing.Email = dto.Email;
             existing.Phone = dto.Phone;
             existing.Address = dto.Address;
+            existing.City = dto.City;
             existing.ProfilePhoto = dto.ProfilePhoto;
+            existing.UserType = dto.UserType;
             existing.IsActive = dto.IsActive;
             existing.UpdatedBy = dto.UpdatedBy;
             existing.UpdatedOn = DateTime.UtcNow;
@@ -156,7 +165,9 @@ namespace Lawyer.Repository.Implementations
                 Email = existing.Email,
                 Phone = existing.Phone,
                 Address = existing.Address,
+                City = existing.City,
                 ProfilePhoto = existing.ProfilePhoto,
+                UserType = existing.UserType,
                 IsActive = existing.IsActive,
                 CreatedBy = existing.CreatedBy,
                 CreatedOn = existing.CreatedOn,

@@ -11,5 +11,7 @@ namespace Lawyer.Service.Interfaces
         Task<lawyerInfoDTO?> UpdateAsync(lawyerInfoDTO dto);
         Task<bool> DeleteAsync(int id);
         Task<PagedResult<lawyerInfoDTO>> SearchByNameAsync(string name, int pageNumber = 1, int pageSize = 10);
+        Task<PagedResult<userDTO>> GetPendingAsync(int pageNumber = 1, int pageSize = 10);
+        Task<lawyerInfoDTO?> ApproveAsync(int userId);
     }
 }

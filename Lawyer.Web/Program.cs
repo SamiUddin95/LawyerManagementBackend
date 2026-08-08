@@ -26,6 +26,10 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ITokenRevocationRepository, TokenRevocationRepository>();
 builder.Services.AddScoped<ILawyerInfoRepository, LawyerInfoRepository>();
 builder.Services.AddScoped<ILawyerInfoService, LawyerInfoService>();
+builder.Services.AddScoped<ICaseInfoRepository, CaseInfoRepository>();
+builder.Services.AddScoped<ICaseInfoService, CaseInfoService>();
+builder.Services.AddScoped<ICaseNoteRepository, CaseNoteRepository>();
+builder.Services.AddScoped<ICaseNoteService, CaseNoteService>();
 
 
 // Swagger & Controllers
@@ -129,13 +133,21 @@ var app = builder.Build();
 app.UseCors();
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+//if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();
+
+// Enable static file serving from Uploads directory
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new Microsoft.Extensions.FileProviders.PhysicalFileProvider(
+        Path.Combine(Directory.GetCurrentDirectory(), "Uploads")),
+    RequestPath = "/Uploads"
+});
 
 app.UseAuthentication();
 app.UseAuthorization();

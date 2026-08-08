@@ -10,8 +10,10 @@ namespace Lawyer.Web.Models.dto
         public string? Email { get; set; }
         public string? Password { get; set; }
         public string? Address { get; set; }
+        public string? City { get; set; }
         public string? ProfilePhoto { get; set; }
 
+        public string? UserType { get; set; }
         public bool IsActive { get; set; }
 
         public string? CreatedBy { get; set; }

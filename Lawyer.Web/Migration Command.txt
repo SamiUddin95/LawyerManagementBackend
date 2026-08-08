@@ -2,5 +2,10 @@
 
 dotnet ef database update -p Lawyer.Repository -s Lawyer.Web
 
+
+dotnet ef migrations script --project Lawyer.Repository --startup-project Lawyer.Web --output migrations.sql --idempotent
 For update database scripts
-dotnet ef migrations script 20251021092141_AcquisitionAgent 20251021094714_AcquisitionAgentUpdate --project TekRemittance.Repository --startup-project TekRemittance.Web -o migration.sql
+dotnet ef migrations script 20260519101047_AddUserTypeToUsers 20260519102406_AddCityToUsers --project Lawyer.Repository --startup-project Lawyer.Web -o migration.sql
+
+
+
